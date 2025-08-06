@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>できじま受付スキャン</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial Rounded MT Bold', 'Hiragino Maru Gothic ProN', sans-serif;
+      background-color: #fff0f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      color: #d81b60;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    #reader {
+      width: 90%;
+      max-width: 400px;
+      border: 5px dotted #f06292;
+      border-radius: 20px;
+      padding: 10px;
+      background-color: white;
+    }
+    .message {
+      margin-top: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>できじま受付スキャン</h1>
+  <div id="reader"></div>
+  <div class="message">QRコードをかざしてください</div>
+
+  <script>
+    function onScanSuccess(decodedText) {
+      if (decodedText.includes("id=")) {
+        window.location.href = decodedText;
+      } else {
+        alert("有効なQRコードではありません。");
+      }
+    }
+
+    function onScanFailure(error) {
+      // 失敗しても何もしない（静かに）
+    }
+
+    const html5QrCode = new Html5Qrcode("reader");
+    html5QrCode.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: 250
+      },
+      onScanSuccess,
+      onScanFailure
+    );
+  </script>
+</body>
+</html>
